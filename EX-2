@@ -1,0 +1,38 @@
+import pandas as pd
+from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.linear_model import LogisticRegression
+
+data = {
+    "Email": [
+        "Win free money now",
+        "Meeting at 10 am",
+        "Claim your free prize",
+        "Project submission tomorrow",
+        "Limited time offer win cash",
+        "Let's have lunch today"
+    ],
+    "Label": [
+        "Spam",
+        "Not Spam",
+        "Spam",
+        "Not Spam",
+        "Spam",
+        "Not Spam"
+    ]
+}
+
+df = pd.DataFrame(data)
+vectorizer = CountVectorizer()
+X = vectorizer.fit_transform(df["Email"])
+y = df["Label"]
+model = LogisticRegression()
+model.fit(X, y)
+new_email = ["Free cash offer"]
+
+prediction = model.predict(vectorizer.transform(new_email))
+print("Training Dataset:")
+print(df)
+print("\nNew Email:")
+print(new_email[0])
+print("\nPrediction:")
+print(prediction[0])
